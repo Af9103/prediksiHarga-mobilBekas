@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Prediksi Harga Mobil Bekas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+        }
+
+        header {
+            background-color: #0288d1;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 28px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
+
+        #predictBtn {
+            background-color: #4caf50;
+            color: #fff;
+        }
+
+        #predictBtn:hover {
+            background-color: #43a047;
+        }
+
+        #resetBtn {
+            background-color: #f44336;
+            color: #fff;
+        }
+
+        #resetBtn:hover {
+            background-color: #d32f2f;
+        }
+
+        #backBtn {
+            background-color: #1976d2;
+            color: #fff;
+        }
+
+        #backBtn:hover {
+            background-color: #1565c0;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f1f8e9;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #33691e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #0288d1;
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        button-container {
+            display: flex;
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form action="{{ url_for('predict')}}" method="post">
+
+        <header>
+            CAR PREDICT
+        </header>
+
+        <section>
+            <label>Merek Mobil:</label>
+            <select name="vehicle_name" required>
+                <option value="">-- Pilih Merk Mobil --</option>
+                <option value="Daihatsu Sigra 1.2 R">Daihatsu Sigra 1.2 R</option>
+                <option value="Toyota Avanza 1.3 E">Toyota Avanza 1.3 E</option>
+                <option value="Mitsubishi Xpander 1.5 Ultimate Wagon">Mitsubishi Xpander 1.5 Ultimate Wagon</option>
+                <option value="Mitsubishi Pajero Sport 2.4 Dakar SUV">Mitsubishi Pajero Sport 2.4 Dakar SUV</option>
+                <option value="Suzuki Ertiga 1.5 GL MPV">Suzuki Ertiga 1.5 GL MPV</option>
+                <option value="Toyota Alphard 2.5 G">Toyota Alphard 2.5 G</option>
+                <option value="Honda CR-V 1.5 Prestige VTEC">Honda CR-V 1.5 Prestige VTEC</option>
+                <option value="Toyota Agya 1.2 G">Toyota Agya 1.2 G</option>
+                <option value="Daihatsu Ayla 1.0 X">Daihatsu Ayla 1.0 X</option>
+                <option value="Honda Brio 1.2 Satya E">Honda Brio 1.2 Satya E</option>
+                <option value="Honda HR-V 1.5 E SUV">Honda HR-V 1.5 E SUV</option>
+                <option value="Suzuki Ertiga 1.5 GX MPV">Suzuki Ertiga 1.5 GX MPV</option>
+            </select>
+
+            <label>Tahun Produksi:</label>
+            <select name="Tahun" required>
+                <option value="">-- Pilih Tahun Produksi --</option>
+                <option value="2017">2017</option>
+                <option value="2018">2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+            </select>
+
+            <label>Harga saat ini (jt):</label>
+            <input name="harga_saat_ini" required placeholder="Contoh: 128">
+
+            <label>Jarak Tempuh (km):</label>
+            <input name="Kilometer" required placeholder="Contoh: 50000">
+
+            <label>Tipe Penjual:</label>
+            <select name="Tipe_penjual" required>
+                <option value="">-- Pilih Tipe Penjualan --</option>
+                <option value="Dealer">Dealer</option>
+                <option value="Private">Private</option>
+            </select>
+
+            <label>Tipe Transmisi:</label>
+            <select name="Transmisi" required>
+                <option value="">-- Pilih Jenis Transmisi --</option>
+                <option value="Mannual">Manual Car</option>
+                <option value="Automatic">Automatic Car</option>
+            </select>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="button" id="predictBtn" onclick="submitForm()">Prediksi Harga</button>
+                <button type="button" id="resetBtn" onclick="resetForm()">Reset</button>
+                <button type="button" id="backBtn" onclick="window.location.href='/'">Back</button>
+            </div>
+
+            <div id="result">
+                <h4 id="prediction_text">{{ prediction_text }}</h4>
+            </div>
+
+        </section>
+
+        <footer>
+            &copy; 2024 Kelompok Super
+        </footer>
+
+    </form>
+
+    <script>
+        function submitForm() {
+            document.forms[0].submit();
+        }
+
+        function resetForm() {
+            document.getElementById('result').innerHTML = ''; // Reset result
+            document.forms[0].reset(); // Reset form fields
+        }
+    </script>
+
+</body>
+
+</html>
